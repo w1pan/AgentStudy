@@ -135,7 +135,6 @@ onBeforeUnmount(() => {
       </nav>
       <footer class="sidebar-footer">
         <LeafMark />
-        <p>轻盈生活，<br />从每一餐开始</p>
       </footer>
     </aside>
 
@@ -169,7 +168,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .boot-screen { display: grid; width: 100%; height: 100%; place-items: center; align-content: center; gap: 10px; color: var(--qh-muted); background: var(--qh-bg); }
 .boot-screen strong { color: var(--qh-text); font-family: var(--qh-display); font-size: 27px; }
-.boot-screen span { font-size: 12px; }
+.boot-screen span { font-size: 13px; }
 .brand-mark { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--qh-brand); color: white; }
 .load-failed button { min-height: 44px; margin-top: 8px; padding: 10px 20px; border: 0; border-radius: var(--qh-radius-pill); color: var(--qh-cream); background: var(--qh-berry); cursor: pointer; }
 .onboarding-shell { width: 100%; height: 100%; overflow: auto; background: var(--qh-bg); }

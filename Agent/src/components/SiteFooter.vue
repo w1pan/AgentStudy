@@ -5,7 +5,7 @@
 </template>
 
 <style scoped>
-.site-footer { padding: 16px 20px 24px; text-align: center; color: var(--qh-muted); font-size: 12px; line-height: 1.8; }
+.site-footer { padding: 16px 20px 24px; text-align: center; color: var(--qh-muted); font-size: 13px; line-height: 1.8; }
 .site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .site-footer a:focus-visible { outline: 2px solid var(--qh-brand); outline-offset: 4px; }

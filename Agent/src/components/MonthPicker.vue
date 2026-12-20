@@ -73,14 +73,14 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
 
 <style scoped>
 .month-picker { position: relative; min-width: 0; display: grid; gap: 6px; }
-.picker-label { color: var(--qh-muted); font-size: 12px; }
+.picker-label { color: var(--qh-muted); font-size: 13px; }
 .picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 160px; min-height: 44px; padding: 9px 14px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-control); background: var(--qh-cream); color: var(--qh-berry); cursor: pointer; font-family: var(--qh-numeral); font-weight: 600; font-size: 14px; }
 .picker-trigger svg { width: 19px; height: 19px; flex-shrink: 0; }
 .picker-trigger:hover, .picker-trigger[aria-expanded="true"] { background: var(--qh-oat); }
 .picker-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 20; width: min(292px, calc(100vw - 32px)); overflow: hidden; border: 1px solid var(--qh-berry); border-radius: 20px; background: var(--qh-cream); box-shadow: 0 5px 0 color-mix(in srgb, var(--qh-berry) 9%, transparent), 0 12px 30px rgb(48 45 41 / 10%); }
 .year-controls { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--qh-oat); border-bottom: 1px solid var(--qh-border); }
 .year-controls strong { font-family: var(--qh-numeral); font-size: 19px; letter-spacing: .02em; }
-.year-controls strong small { font-size: 12px; font-weight: 500; }
+.year-controls strong small { font-size: 13px; font-weight: 500; }
 .year-controls button { width: 36px; min-height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--qh-berry); font-size: 23px; cursor: pointer; }
 .year-controls button:not(:disabled):hover { background: var(--qh-cream); }
 .month-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 14px; }
@@ -91,7 +91,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside))
 button:disabled { opacity: .3; cursor: default; }
 .picker-panel footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-top: 1px solid var(--qh-border); }
 footer > span { color: var(--qh-muted); font-size: 11px; }
-.current-month { min-height: 36px; padding: 6px 10px; border: 0; border-radius: 10px; background: var(--qh-oat); color: var(--qh-berry); cursor: pointer; font-size: 12px; font-weight: 600; }
+.current-month { min-height: 36px; padding: 6px 10px; border: 0; border-radius: 10px; background: var(--qh-oat); color: var(--qh-berry); cursor: pointer; font-size: 13px; font-weight: 600; }
 button:focus-visible { outline: 2px solid var(--qh-berry); outline-offset: 2px; }
 @media (max-width: 760px) {
   .month-picker { flex: 1; }

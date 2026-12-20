@@ -54,14 +54,14 @@ const recordLabel = computed(() => `${props.exercise.activity_name} ${props.exer
 .exercise-meta { color: var(--qh-muted); font-family: var(--qh-numeral); font-size: 13px; font-weight: 400; }
 .exercise-meta b { color: var(--qh-text); font-weight: 600; }
 .exercise-energy { display: grid; gap: 2px; max-width: 180px; text-align: right; }
-.exercise-energy small { font-size: 12px; font-weight: 400; color: var(--qh-muted); }
+.exercise-energy small { font-size: 13px; font-weight: 400; color: var(--qh-muted); }
 .exercise-energy > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 2px 5px; }
 .exercise-energy strong { font-family: var(--qh-numeral); font-size: 24px; letter-spacing: -.035em; overflow-wrap: anywhere; }
 .exercise-body { padding: 16px 18px; }
 .exercise-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
-.exercise-facts dt { font-size: 12px; color: var(--qh-muted); }
+.exercise-facts dt { font-size: 13px; color: var(--qh-muted); }
 .exercise-facts dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
-.exercise-note { margin: 12px 0 0; color: var(--qh-muted); font-size: 12px; line-height: 1.7; }
+.exercise-note { margin: 12px 0 0; color: var(--qh-muted); font-size: 13px; line-height: 1.7; }
 .exercise-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--qh-border); }
 .exercise-actions button { min-height: 40px; padding: 8px 14px; border-radius: var(--qh-radius-pill); border: 1px solid var(--qh-border-strong); cursor: pointer; font-size: 13px; }
 .exercise-edit { color: var(--qh-on-brand); background: var(--qh-brand); }

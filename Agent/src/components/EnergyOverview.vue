@@ -136,7 +136,6 @@ const description = computed(() => props.hasMeals
     <p class="energy-note" :class="{ 'energy-overflow': overflowMessage }">{{ overflowMessage || (hasMeals ? '按已记录餐食估算，随记录更新。' : '先记下一餐，再了解今天的能量平衡。') }}</p>
     <footer class="energy-actions">
       <button class="capture-button" @click="$emit('capture')"><UiIcon name="camera" />拍照记录</button>
-      <span>拍下整餐，轻松记一笔。</span>
     </footer>
   </section>
 </template>
@@ -145,7 +144,7 @@ const description = computed(() => props.hasMeals
 .energy-overview { min-width: 0; padding: 18px 24px; border: var(--qh-stroke) solid var(--qh-border-strong); border-radius: var(--qh-radius-card); background: var(--qh-card); }
 .energy-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 h2 { margin: 0; font-size: 21px; }
-.energy-help { position: relative; flex-shrink: 0; font-size: 12px; color: var(--qh-muted); }
+.energy-help { position: relative; flex-shrink: 0; font-size: 13px; color: var(--qh-muted); }
 .energy-help summary { cursor: pointer; list-style: none; border: 1px solid var(--qh-border); border-radius: var(--qh-radius-pill); padding: 4px 10px; }
 .energy-help summary::-webkit-details-marker { display: none; }
 .energy-help p { position: absolute; top: 100%; right: 0; z-index: 5; width: min(290px, 70vw); padding: 16px; margin-top: 8px; border: var(--qh-stroke) solid var(--qh-border-strong); border-radius: var(--qh-radius-control); background: var(--qh-card); box-shadow: var(--qh-shadow); line-height: 1.7; }
@@ -159,7 +158,7 @@ h2 { margin: 0; font-size: 21px; }
 .metric-label { font-size: 13px; font-weight: 700; }
 .capsule-metric p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; line-height: 1.25; }
 .capsule-metric strong { font-family: var(--qh-numeral); font-size: clamp(22px, 2.5vw, 34px); letter-spacing: -.035em; overflow-wrap: anywhere; }
-.capsule-metric small { font-size: 12px; }
+.capsule-metric small { font-size: 13px; }
 .energy-medallion { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; place-items: center; width: 78px; height: 78px; border: 2px solid var(--qh-berry); border-radius: 50%; background: var(--qh-red); color: white; box-shadow: 0 5px 0 var(--qh-berry); transform: translate(-50%, -50%); }
 .energy-medallion .leaf-mark { width: 46px; height: 37px; }
 .energy-chart { position: relative; width: min(680px, 100%); margin: 6px auto 0; }
@@ -178,7 +177,7 @@ h2 { margin: 0; font-size: 21px; }
 .reading-value { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; column-gap: 6px; margin: 0; line-height: 1.15; }
 .reading-value strong { font-family: var(--qh-numeral); font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; overflow-wrap: anywhere; }
 .reading-value span { font-size: 13px; }
-.reading-status { display: inline-block; padding: 4px 14px; border-radius: var(--qh-radius-pill); font-size: 12px; color: var(--qh-muted); background: var(--qh-oat); }
+.reading-status { display: inline-block; padding: 4px 14px; border-radius: var(--qh-radius-pill); font-size: 13px; color: var(--qh-muted); background: var(--qh-oat); }
 .reading-status--target { color: var(--qh-green-ink); background: var(--qh-mint); }
 .empty-title { font-size: clamp(20px, 2.5vw, 28px); }
 .energy-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; color: var(--qh-muted); font-size: 13px; }
@@ -193,7 +192,7 @@ h2 { margin: 0; font-size: 21px; }
 .energy-actions { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 12px; }
 .capture-button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 46px; min-width: 230px; padding: 8px 28px; border: 1px solid var(--qh-berry); border-radius: var(--qh-radius-pill); color: var(--qh-on-brand); background: var(--qh-brand); box-shadow: 0 3px 0 var(--qh-accent); font-size: 17px; font-weight: 700; cursor: pointer; }
 .capture-button:hover { background: var(--qh-brand-hover); }
-.energy-actions > span { font-size: 12px; color: var(--qh-muted); }
+.energy-actions > span { font-size: 13px; color: var(--qh-muted); }
 @media (max-width: 1050px) {
   .metric-icon { display: none; }
   .energy-reading { position: static; margin-top: -4px; margin-bottom: 14px; }
@@ -213,7 +212,7 @@ h2 { margin: 0; font-size: 21px; }
   .energy-medallion { top: 0; width: 36px; height: 36px; box-shadow: 0 3px 0 var(--qh-berry); }
   .energy-medallion .leaf-mark { width: 24px; height: 20px; }
   .capsule-metric strong { font-size: clamp(18px, 4.5vw, 26px); }
-  .metric-label { font-size: 12px; }
+  .metric-label { font-size: 13px; }
   .reading-value strong { font-size: clamp(30px, 8vw, 44px); }
   .energy-chart { margin-top: 8px; }
   .arc-tick text, .arc-end-label { font-size: 24px; }
@@ -225,4 +224,7 @@ h2 { margin: 0; font-size: 21px; }
   .capsule-metric strong { font-size: 18px; }
   .arc-tick text, .arc-end-label { font-size: 32px; }
 }
+
+.capsule-metric p { flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 760px) { .capsule-metric strong { font-size: clamp(16px, 4.6vw, 22px); } }
 </style>

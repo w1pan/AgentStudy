@@ -71,7 +71,7 @@ async function clearHistory() {
 <template>
   <main class="profile-page" :class="{ 'profile-page--onboarding': onboarding }">
     <header class="page-header">
-      <div><p class="eyebrow">{{ onboarding ? '开始使用轻衡' : '了解自己，轻一点' }}</p><h1>{{ onboarding ? '先建立你的能量基线' : '我的档案' }}</h1><p class="page-intro">{{ onboarding ? '填写身体信息，开始记录每一天。' : '身体信息与目标，随着你的变化更新。' }}</p></div>
+      <div><p v-if="onboarding" class="eyebrow">开始使用轻衡</p><h1>{{ onboarding ? '先建立你的能量基线' : '我的档案' }}</h1><p v-if="onboarding" class="page-intro">填写身体信息，开始记录每一天。</p></div>
       <span class="brand-seal"><LeafMark /></span>
     </header>
 
@@ -135,8 +135,9 @@ async function clearHistory() {
 .profile-page { width: min(1200px, 100%); margin: 0 auto; padding: 30px 28px 40px; }
 .profile-page--onboarding { max-width: 850px; padding-top: 44px; padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
-.eyebrow { margin: 0; color: var(--qh-muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
-.page-header h1 { margin: 5px 0 8px; font-size: 36px; letter-spacing: -.04em; line-height: 1.35; }
+.eyebrow { margin: 0; color: var(--qh-muted); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+.page-header h1 { margin: 0; font-size: 36px; letter-spacing: -.04em; line-height: 1.35; }
+.profile-page--onboarding .page-header h1 { margin: 5px 0 8px; }
 .page-intro { margin: 0; color: var(--qh-muted); font-size: 14px; line-height: 1.7; }
 .brand-seal { display: grid; flex: 0 0 60px; width: 60px; height: 60px; place-items: center; border-radius: 50%; color: var(--qh-cream); background: var(--qh-berry); }
 .brand-seal .leaf-mark { width: 36px; height: 32px; }
@@ -148,7 +149,7 @@ async function clearHistory() {
 .profile-card { min-width: 0; border: var(--qh-stroke) solid var(--qh-border-strong); border-radius: var(--qh-radius-card); background: var(--qh-cream); }
 .card-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px 20px; border-bottom: 1px solid var(--qh-border); border-radius: 20px 20px 0 0; background: var(--qh-oat); }
 .card-header h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; }
-.card-header > span { color: var(--qh-muted); font-size: 12px; }
+.card-header > span { color: var(--qh-muted); font-size: 13px; }
 .section-icon, .metric-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; }
 .section-icon .ui-icon { width: 20px; height: 20px; }
 .person-icon, .bmi-icon { background: var(--qh-blue); }
@@ -156,13 +157,13 @@ async function clearHistory() {
 .summary-icon { background: var(--qh-yellow); }
 .body-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px 18px; padding: 24px 20px; }
 .body-fields label { display: grid; min-width: 0; gap: 8px; font-size: 14px; font-weight: 600; }
-.body-fields label small { color: var(--qh-muted); font-size: 12px; font-weight: 400; line-height: 1.6; }
+.body-fields label small { color: var(--qh-muted); font-size: 13px; font-weight: 400; line-height: 1.6; }
 .body-fields input, .body-fields select { width: 100%; min-width: 0; height: 50px; padding: 0 14px; border: 1px solid var(--qh-border); border-radius: var(--qh-radius-control); background: var(--qh-cream); color: var(--qh-berry); font-family: var(--qh-numeral); font-size: 19px; font-weight: 600; }
 .body-fields input:hover, .body-fields select:hover { border-color: var(--qh-berry); }
 .body-fields select { font-size: 16px; }
 .input-with-unit { position: relative; display: block; }
 .input-with-unit input { padding-right: 50px; }
-.input-with-unit b { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); color: var(--qh-muted); font-size: 12px; font-weight: 500; pointer-events: none; }
+.input-with-unit b { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); color: var(--qh-muted); font-size: 13px; font-weight: 500; pointer-events: none; }
 .goal-body { padding: 22px 20px 18px; }
 .preset-field { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .preset-field legend { margin-bottom: 12px; font-size: 14px; font-weight: 600; }
@@ -173,22 +174,22 @@ async function clearHistory() {
 .preset-option input { flex: 0 0 18px; width: 18px; height: 18px; min-height: 18px; margin: 4px 0 0; accent-color: var(--qh-berry); }
 .preset-copy { display: grid; min-width: 0; gap: 6px; }
 .preset-copy > strong { font-size: 18px; }
-.preset-copy > span { color: var(--qh-muted); font-size: 12px; }
+.preset-copy > span { color: var(--qh-muted); font-size: 13px; }
 .preset-copy .preset-range { margin-top: 4px; font-family: var(--qh-numeral); }
 .preset-range b { display: block; color: var(--qh-berry); font-size: 23px; letter-spacing: -.035em; }
-.target-note { margin: 14px 0 0; color: var(--qh-muted); font-size: 12px; line-height: 1.8; }
+.target-note { margin: 14px 0 0; color: var(--qh-muted); font-size: 13px; line-height: 1.8; }
 .target-note strong { font-weight: 600; }
 .formula-note > summary, .data-management > summary { font-size: 14px; }
 .disclosure-body { padding: 4px 20px 16px; }
 .disclosure-body p { color: var(--qh-muted); font-size: 13px; line-height: 1.8; margin: 12px 0 0; }
 .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 0; }
-.save-feedback { margin: 0; color: var(--qh-muted); font-size: 12px; line-height: 1.7; }
+.save-feedback { margin: 0; color: var(--qh-muted); font-size: 13px; line-height: 1.7; }
 .primary-button { flex-shrink: 0; min-height: 46px; padding: 10px 24px; border: 0; border-radius: var(--qh-radius-pill); color: var(--qh-cream); background: var(--qh-berry); font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--qh-red); }
 .primary-button:hover:not(:disabled) { background: var(--qh-brand-hover); }
 button:disabled { opacity: .55; cursor: default; }
 .form-fields:disabled { opacity: .7; }
 .summary-content { padding: 18px 20px; }
-.summary-intro, .summary-footnote { margin: 0; color: var(--qh-muted); font-size: 12px; line-height: 1.8; }
+.summary-intro, .summary-footnote { margin: 0; color: var(--qh-muted); font-size: 13px; line-height: 1.8; }
 .profile-summary dl { margin: 2px 0 16px; }
 .summary-row { padding: 18px 0; border-bottom: 1px solid var(--qh-border); }
 .summary-row dt { display: flex; align-items: center; gap: 8px; font-size: 13px; }
@@ -202,7 +203,7 @@ button:disabled { opacity: .55; cursor: default; }
 .data-management > summary { color: var(--qh-muted); }
 .data-management-body { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; }
 .data-management-body strong { font-size: 14px; }
-.data-management-body p { margin: 6px 0 0; color: var(--qh-muted); font-size: 12px; line-height: 1.8; }
+.data-management-body p { margin: 6px 0 0; color: var(--qh-muted); font-size: 13px; line-height: 1.8; }
 .danger-link { flex-shrink: 0; min-height: 44px; padding: 8px 16px; border: 1px solid var(--qh-border); border-radius: var(--qh-radius-pill); color: var(--qh-muted); background: var(--qh-cream); cursor: pointer; font-size: 13px; }
 .danger-link:hover:not(:disabled) { color: var(--qh-berry); border-color: var(--qh-berry); background: var(--qh-oat); }
 @media (max-width: 1100px) {

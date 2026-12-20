@@ -87,24 +87,24 @@ const portionLabel = (basis: string | null) => ({
 .meal-title strong { font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
 .meal-title time { font-family: var(--qh-numeral); font-size: 13px; font-weight: 500; color: var(--qh-muted); }
 .meal-preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--qh-muted); font-size: 13px; font-weight: 400; }
-.meal-meta { font-size: 12px; font-weight: 400; color: var(--qh-muted); }
+.meal-meta { font-size: 13px; font-weight: 400; color: var(--qh-muted); }
 .meal-kcal { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 2px 5px; max-width: 180px; font-family: var(--qh-numeral); }
 .meal-kcal strong { font-size: 24px; letter-spacing: -.035em; overflow-wrap: anywhere; }
-.meal-kcal small { font-size: 12px; font-weight: 500; }
+.meal-kcal small { font-size: 13px; font-weight: 500; }
 .meal-body { padding: 16px 18px; }
 .food-list-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .food-list-heading h3 { margin: 0; font-size: 13px; font-weight: 600; }
-.food-list-heading > span { color: var(--qh-muted); font-size: 12px; }
+.food-list-heading > span { color: var(--qh-muted); font-size: 13px; }
 .food-list { list-style: none; padding: 0; margin: 4px 0 0; }
 .food-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--qh-border); }
 .food-list li:last-child { border-bottom: 0; }
 .food-description { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .food-description strong { font-size: 14px; font-weight: 600; }
-.food-description > span { color: var(--qh-muted); font-size: 12px; }
+.food-description > span { color: var(--qh-muted); font-size: 13px; }
 .food-kcal { font-family: var(--qh-numeral); text-align: right; overflow-wrap: anywhere; }
 .food-kcal b { font-size: 14px; font-weight: 600; }
 .food-kcal small { font-size: 11px; color: var(--qh-muted); }
-.meal-provenance { color: var(--qh-muted); font-size: 12px; }
+.meal-provenance { color: var(--qh-muted); font-size: 13px; }
 .meal-provenance > summary { cursor: pointer; padding: 10px 0; width: fit-content; }
 .meal-provenance dl { margin: 0; padding: 12px; border-radius: 10px; background: var(--qh-cream); overflow-wrap: anywhere; line-height: 1.65; }
 .meal-provenance dt { color: var(--qh-text); font-weight: 600; margin-top: 10px; }
@@ -112,7 +112,7 @@ const portionLabel = (basis: string | null) => ({
 .meal-provenance dd { margin: 0; }
 .meal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 12px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--qh-border); }
 .meal-actions > div { display: flex; flex-wrap: wrap; gap: 8px; }
-.meal-note { color: var(--qh-muted); font-size: 12px; line-height: 1.6; margin: 0 auto 0 0; }
+.meal-note { color: var(--qh-muted); font-size: 13px; line-height: 1.6; margin: 0 auto 0 0; }
 .meal-actions button { min-height: 40px; padding: 8px 14px; border-radius: var(--qh-radius-pill); border: 1px solid var(--qh-border-strong); cursor: pointer; font-size: 13px; }
 .meal-edit { color: var(--qh-on-brand); background: var(--qh-brand); }
 .meal-edit:not(:disabled):hover { background: var(--qh-brand-hover); }

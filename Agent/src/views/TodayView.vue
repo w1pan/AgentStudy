@@ -150,13 +150,11 @@ function updateConversation(messages: FollowUpMessage[]) {
 <template>
   <main v-if="detail" class="today-page">
     <header class="page-header">
-      <div class="header-meta">
-        <details class="date-menu">
-          <summary class="eyebrow">{{ dateLabel }} <span aria-hidden="true">⌄</span></summary>
-          <div><p>当前显示今日记录</p><button @click="emit('openRecords')">查看历史记录 →</button></div>
-        </details>
-        <h1>今天，轻一点。</h1>
-      </div>
+      <h1 class="sr-only">今日</h1>
+      <details class="date-menu">
+        <summary class="eyebrow">{{ dateLabel }} <span aria-hidden="true">⌄</span></summary>
+        <div><p>当前显示今日记录</p><button @click="emit('openRecords')">查看历史记录 →</button></div>
+      </details>
       <button class="secondary-action" @click="mealDialog = true"><span>＋</span> 手动记录</button>
     </header>
 
@@ -164,7 +162,6 @@ function updateConversation(messages: FollowUpMessage[]) {
       <EnergyOverview :summary="detail.summary" :has-meals="detail.meals.length > 0" @capture="photoDialog = true" />
     </section>
 
-    <p v-if="!detail.meals.length" class="first-meal-tip">让食物完整入镜，选择餐次后即可入账。也可以使用右上角的手动记录。</p>
 
     <div v-if="detail.summary.risk_flags.length" class="risk-chip">
       <span>!</span>
@@ -175,7 +172,7 @@ function updateConversation(messages: FollowUpMessage[]) {
       <div class="main-column">
         <section class="panel meals-panel">
           <header class="panel-header meals-header">
-            <div><h2><UiIcon name="meal" /> 今日餐食</h2><p>展开一餐，查看食物与份量</p></div>
+            <div><h2><UiIcon name="meal" /> 今日餐食</h2></div>
             <div class="meals-header-actions">
               <span class="meal-count">{{ detail.meals.length }} 餐已记</span>
               <button v-if="detail.meals.length" class="meal-add" @click="photoDialog = true"><UiIcon name="camera" />记录一餐</button>
@@ -193,14 +190,13 @@ function updateConversation(messages: FollowUpMessage[]) {
             <div class="empty-state-copy"><strong>从今天的第一餐开始</strong><p>拍下整餐，或手动填写食物与份量。</p></div>
             <div class="empty-state-actions">
               <button @click="photoDialog = true"><UiIcon name="camera" />拍照记录第一餐</button>
-              <button class="empty-state__manual" @click="mealDialog = true">手动记录</button>
             </div>
           </div>
         </section>
 
         <section class="panel activity-panel" aria-labelledby="activity-heading">
           <header class="panel-header activity-header">
-            <div><h2 id="activity-heading"><span class="activity-heading-icon"><UiIcon name="activity" /></span>活动记录</h2><p>记录活动，了解今天的额外消耗</p></div>
+            <div><h2 id="activity-heading"><span class="activity-heading-icon"><UiIcon name="activity" /></span>活动记录</h2></div>
             <div class="activity-header-actions">
               <span>{{ detail.exercises.length }} 项已记</span>
               <button v-if="detail.exercises.length" class="activity-add" @click="exerciseDialog = true"><span aria-hidden="true">＋</span>记录运动</button>
@@ -274,7 +270,6 @@ function updateConversation(messages: FollowUpMessage[]) {
         </section>
       </aside>
     </section>
-    <footer class="page-footer"><strong>轻衡 <span>QINGHENG</span></strong><span>记录真实的饮食 · 保持生活的平衡</span><em>轻一点，与生活更好一点。</em></footer>
   </main>
   <main v-else class="today-page today-loading" role="status">
     <span class="loading-symbol"><UiIcon name="record" /></span>
@@ -318,15 +313,7 @@ function updateConversation(messages: FollowUpMessage[]) {
   padding: 24px 28px 40px;
 
 }
-.eyebrow {
-  margin: 0;
-  font-family: var(--qh-data);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--qh-brand);
-  font-size: 12px;
-}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .page-header {
   display: flex;
   align-items: center;
@@ -335,22 +322,12 @@ function updateConversation(messages: FollowUpMessage[]) {
   margin-bottom: 17px;
 
 }
-.header-meta { display: grid; gap: 8px; }
-.page-header h1 { margin: 0; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; }
-.header-meta > span {
-  padding-left: 13px;
-  border-left: 1px solid var(--qh-border-strong);
-  color: var(--qh-muted);
-  font-family: var(--qh-data);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
 .secondary-action {
   min-height: 39px;
   padding: 0 14px;
   border: var(--qh-stroke) solid var(--qh-border-strong);
   background: var(--qh-card);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
   border-radius: var(--qh-radius-pill);
@@ -434,14 +411,14 @@ function updateConversation(messages: FollowUpMessage[]) {
 .panel-header > span {
   color: var(--qh-muted);
   font-family: var(--qh-data);
-  font-size: 12px;
+  font-size: 13px;
 }
 .meals-header { flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; background: var(--qh-card); }
 .meals-header h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
-.meals-header p { margin: 6px 0 0; font-size: 12px; color: var(--qh-muted); }
+.meals-header p { margin: 6px 0 0; font-size: 13px; color: var(--qh-muted); }
 .meals-header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 12px; margin-left: auto; }
-.meal-count { font-size: 12px; color: var(--qh-muted); white-space: nowrap; }
-.meal-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-pill); color: var(--qh-brand); background: var(--qh-card); font-size: 12px; white-space: nowrap; cursor: pointer; }
+.meal-count { font-size: 13px; color: var(--qh-muted); white-space: nowrap; }
+.meal-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-pill); color: var(--qh-brand); background: var(--qh-card); font-size: 13px; white-space: nowrap; cursor: pointer; }
 .meal-add .ui-icon { width: 18px; height: 18px; }
 .meal-add:hover { background: var(--qh-oat); }
 .meal-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
@@ -458,17 +435,17 @@ function updateConversation(messages: FollowUpMessage[]) {
 .empty-state .empty-state__manual:hover { background: var(--qh-oat); }
 .activity-header { flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; }
 .activity-header h2 { display: flex; align-items: center; gap: 9px; margin: 0; }
-.activity-header p { margin: 6px 0 0; color: var(--qh-muted); font-size: 12px; }
+.activity-header p { margin: 6px 0 0; color: var(--qh-muted); font-size: 13px; }
 .activity-heading-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--qh-berry); color: white; }
 .activity-heading-icon .ui-icon { width: 20px; height: 20px; }
 .activity-header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; margin-left: auto; }
-.activity-header-actions > span { color: var(--qh-muted); font-size: 12px; white-space: nowrap; }
-.activity-add { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-pill); color: var(--qh-brand); background: var(--qh-card); font-size: 12px; white-space: nowrap; cursor: pointer; }
+.activity-header-actions > span { color: var(--qh-muted); font-size: 13px; white-space: nowrap; }
+.activity-add { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-pill); color: var(--qh-brand); background: var(--qh-card); font-size: 13px; white-space: nowrap; cursor: pointer; }
 .activity-add:hover { background: var(--qh-cream); }
 .exercise-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
 .exercise-list > :deep(.qh-disclosure) { margin: 0; }
 .activity-empty .empty-state-icon { color: white; background: var(--qh-berry); }
-.activity-explanation { margin: 0 18px 16px; padding-top: 10px; border-top: 1px solid var(--qh-border); color: var(--qh-muted); font-size: 12px; }
+.activity-explanation { margin: 0 18px 16px; padding-top: 10px; border-top: 1px solid var(--qh-border); color: var(--qh-muted); font-size: 13px; }
 .activity-explanation summary { cursor: pointer; padding: 5px 0; width: fit-content; }
 .activity-explanation p { margin: 6px 0 0; line-height: 1.7; }
 .side-column { min-width: 0; }
@@ -478,10 +455,10 @@ function updateConversation(messages: FollowUpMessage[]) {
 .side-card-icon .ui-icon { width: 20px; height: 20px; }
 .side-card-icon--weight { background: var(--qh-blue); }
 .side-card-icon--advice { background: var(--qh-mint); }
-.side-card-status { flex-shrink: 0; padding: 3px 8px; border-radius: var(--qh-radius-pill); color: var(--qh-muted); font-size: 12px; }
+.side-card-status { flex-shrink: 0; padding: 3px 8px; border-radius: var(--qh-radius-pill); color: var(--qh-muted); font-size: 13px; }
 .side-card-status--saved { color: var(--qh-green-ink); background: var(--qh-mint); }
 .weight-form { padding: 18px; }
-.weight-form > label { display: block; margin-bottom: 8px; color: var(--qh-muted); font-size: 12px; }
+.weight-form > label { display: block; margin-bottom: 8px; color: var(--qh-muted); font-size: 13px; }
 .weight-controls { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
 .weight-input { position: relative; flex: 1 1 130px; min-width: 0; }
 .weight-input input { width: 100%; height: 54px; padding: 0 48px 0 14px; border: var(--qh-stroke) solid var(--qh-border-strong); border-radius: var(--qh-radius-control); color: var(--qh-text); background: var(--qh-card); font-family: var(--qh-numeral); font-size: 28px; font-weight: 700; }
@@ -491,7 +468,7 @@ function updateConversation(messages: FollowUpMessage[]) {
 .weight-controls > button { min-height: 48px; padding: 10px 18px; border: 1px solid var(--qh-brand); border-radius: var(--qh-radius-pill); color: var(--qh-on-brand); background: var(--qh-brand); font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .weight-controls > button:not(:disabled):hover, .advice-empty > button:not(:disabled):hover { background: var(--qh-brand-hover); }
 .weight-controls > button:disabled, .advice-empty > button:disabled { opacity: .55; cursor: not-allowed; }
-.side-card-note { display: block; margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--qh-muted); }
+.side-card-note { display: block; margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--qh-muted); }
 .advice-list { padding: 14px; }
 .advice-card > summary { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px; padding: 14px 40px 14px 14px; }
 .advice-card > summary::before, .advice-card > summary::after { right: 16px; }
@@ -511,7 +488,7 @@ function updateConversation(messages: FollowUpMessage[]) {
 .advice-content li + li { margin-top: 6px; }
 .advice-content li::marker { color: var(--qh-berry); }
 .advice-content footer { display: flex; justify-content: flex-end; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--qh-border); }
-.advice-content button { display: inline-flex; align-items: center; gap: 12px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-pill); background: var(--qh-card); color: var(--qh-brand); font-size: 12px; cursor: pointer; }
+.advice-content button { display: inline-flex; align-items: center; gap: 12px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--qh-border-strong); border-radius: var(--qh-radius-pill); background: var(--qh-card); color: var(--qh-brand); font-size: 13px; cursor: pointer; }
 .advice-content button:hover { background: var(--qh-oat); }
 .advice-empty { padding: 20px 18px; }
 .advice-empty > strong { font-size: 16px; }
@@ -519,21 +496,17 @@ function updateConversation(messages: FollowUpMessage[]) {
 .advice-empty > button { width: 100%; min-height: 44px; padding: 10px 16px; border: 1px solid var(--qh-brand); border-radius: var(--qh-radius-pill); color: var(--qh-on-brand); background: var(--qh-brand); font-size: 14px; font-weight: 600; cursor: pointer; }
 .first-meal-tip {
   margin: 10px 4px 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--qh-muted);
   line-height: 1.7;
 }
-.header-meta .eyebrow {
-  font-size: 16px;
-  letter-spacing: 0;
-}
 .date-menu { position: relative; margin: 0; border: 0; z-index: 5; }
-.date-menu > summary { list-style: none; padding: 4px 0; cursor: pointer; }
+.date-menu > summary { list-style: none; padding: 4px 0; cursor: pointer; color: var(--qh-brand); font-family: var(--qh-data); font-size: 16px; font-weight: 800; letter-spacing: 0; }
 .date-menu > summary::-webkit-details-marker { display: none; }
 .date-menu > div { position: absolute; top: 100%; left: 0; width: 210px; padding: 14px; background: var(--qh-card); border: var(--qh-stroke) solid var(--qh-border-strong); border-radius: var(--qh-radius-control); box-shadow: var(--qh-shadow-soft); }
-.date-menu p { margin: 0 0 12px; font-size: 12px; color: var(--qh-muted); }
+.date-menu p { margin: 0 0 12px; font-size: 13px; color: var(--qh-muted); }
 .date-menu button { border: 0; background: var(--qh-brand-soft); padding: 10px 12px; border-radius: 8px; cursor: pointer; }
-.page-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; padding: 26px 0 4px; margin-top: 20px; border-top: 1px solid var(--qh-border); font-size: 12px; color: var(--qh-muted); }
+.page-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; padding: 26px 0 4px; margin-top: 20px; border-top: 1px solid var(--qh-border); font-size: 13px; color: var(--qh-muted); }
 .page-footer strong { color: var(--qh-brand); font-family: var(--qh-display); }
 .page-footer strong span { font: 10px var(--qh-body); letter-spacing: .14em; margin-left: 12px; }
 .page-footer em { margin-left: auto; font: 15px var(--qh-display); }
@@ -585,11 +558,7 @@ function updateConversation(messages: FollowUpMessage[]) {
 }
 @media (max-width: 520px) {
   .page-header { align-items: flex-start; gap: 10px; }
-  .page-header h1 { font-size: 26px; }
   .secondary-action { flex-shrink: 0; white-space: nowrap; }
-  .header-meta > span {
-    display: none;
-  }
   .secondary-action {
     min-height: 44px;
     padding: 0 11px;
@@ -611,4 +580,6 @@ function updateConversation(messages: FollowUpMessage[]) {
   .page-header .secondary-action { margin-left: auto; }
 }
 
+
+@media (min-width: 1051px) { .side-column { align-self: start; position: sticky; top: 16px; } }
 </style>

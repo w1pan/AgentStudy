@@ -32,7 +32,7 @@ function setup() {
   return { store, day }
 }
 
-it('opens both recording methods from the compact empty state', async () => {
+it('opens the first meal by photo or the manual header action', async () => {
   setup()
   const wrapper = mount(TodayView, { global: { stubs: { MealDialog: true, PhotoMealDialog: true } } })
   try {
@@ -40,7 +40,9 @@ it('opens both recording methods from the compact empty state', async () => {
     expect(wrapper.findComponent(PhotoMealDialog).exists()).toBe(true)
     wrapper.getComponent(PhotoMealDialog).vm.$emit('close')
     await flushPromises()
-    await wrapper.get('.empty-state__manual').trigger('click')
+    const manual = wrapper.get('.page-header .secondary-action')
+    expect(manual.text()).toContain('手动记录')
+    await manual.trigger('click')
     expect(wrapper.getComponent(MealDialog).props('meal')).toBeNull()
   } finally { wrapper.unmount() }
 })

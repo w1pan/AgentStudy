@@ -49,7 +49,7 @@ h2 { margin: 0; font-size: 21px; overflow-wrap: anywhere; }
 .confirm-close { flex: 0 0 40px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--qh-cream); color: var(--qh-muted); font-size: 25px; cursor: pointer; }
 .confirm-body { padding: 20px; }
 p { margin: 0; color: var(--qh-muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
-label { display: grid; gap: 10px; margin-top: 18px; font-size: 12px; line-height: 1.7; }
+label { display: grid; gap: 10px; margin-top: 18px; font-size: 13px; line-height: 1.7; }
 input { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border: 1px solid var(--qh-border); border-radius: 12px; background: var(--qh-cream); color: var(--qh-berry); font-size: 16px; }
 .confirm-error { margin-top: 14px; padding: 10px; background: var(--qh-oat); border-radius: 10px; color: var(--qh-berry); }
 footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--qh-border); background: var(--qh-oat); }

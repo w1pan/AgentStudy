@@ -88,7 +88,7 @@ onBeforeUnmount(() => { requestVersion += 1 })
 <template>
   <main class="records-page">
     <header class="page-header">
-      <div><p class="eyebrow">每日手账</p><h1>记录</h1><p class="page-intro">翻到某一天，看看吃过什么、做过什么。</p></div>
+      <div><p class="eyebrow">每日手账</p><h1>记录</h1></div>
       <div class="month-controls">
         <button type="button" aria-label="上个月" @click="stepMonth(-1)">‹</button>
         <MonthPicker v-model="month" :max="currentMonth" />
@@ -146,9 +146,8 @@ onBeforeUnmount(() => { requestVersion += 1 })
 <style scoped>
 .records-page { width: min(1360px, 100%); margin: 0 auto; padding: 30px 28px 40px; }
 .page-header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
-.eyebrow { margin: 0; color: var(--qh-muted); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
-.page-header h1 { margin: 5px 0 8px; font-size: 36px; letter-spacing: -.04em; }
-.page-intro { margin: 0; color: var(--qh-muted); font-size: 14px; line-height: 1.7; }
+.eyebrow { margin: 0; color: var(--qh-muted); font-size: 13px; font-weight: 600; letter-spacing: .08em; }
+.page-header h1 { margin: 5px 0 0; font-size: 36px; letter-spacing: -.04em; }
 .month-controls { display: flex; align-items: end; gap: 8px; }
 .month-controls > button { width: 42px; height: 44px; border: 1px solid var(--qh-border); border-radius: 50%; background: var(--qh-oat); color: var(--qh-berry); font-size: 24px; cursor: pointer; }
 .month-controls > button:disabled { opacity: .35; cursor: default; }
@@ -157,7 +156,7 @@ onBeforeUnmount(() => { requestVersion += 1 })
 .date-list { overflow: hidden; }
 .date-list > header { display: grid; gap: 6px; padding: 20px 16px; border-bottom: 1px solid var(--qh-border); background: var(--qh-oat); }
 .date-list header strong { font-size: 16px; }
-.date-list header small { color: var(--qh-muted); font-size: 12px; }
+.date-list header small { color: var(--qh-muted); font-size: 13px; }
 .date-buttons { display: grid; gap: 6px; padding: 8px; max-height: 560px; overflow-y: auto; }
 .date-buttons:empty { display: none; }
 .date-buttons button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 66px; padding: 10px; border: 1px solid transparent; border-radius: 14px; text-align: left; color: var(--qh-berry); background: transparent; cursor: pointer; }
@@ -170,11 +169,11 @@ onBeforeUnmount(() => { requestVersion += 1 })
 .date-caption small { color: var(--qh-muted); font-size: 11px; }
 .active .date-caption small { color: white; }
 .date-dot { width: 5px; height: 5px; margin-left: auto; border-radius: 50%; background: currentColor; opacity: .6; }
-.empty-dates { padding: 28px 12px; color: var(--qh-muted); font-size: 12px; text-align: center; }
+.empty-dates { padding: 28px 12px; color: var(--qh-muted); font-size: 13px; text-align: center; }
 .day-detail { min-width: 0; display: grid; gap: 18px; }
 .day-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .day-heading h2 { margin: 5px 0 0; font-size: 26px; }
-.readonly-badge { padding: 7px 11px; border-radius: var(--qh-radius-pill); color: var(--qh-muted); background: var(--qh-oat); font-size: 12px; }
+.readonly-badge { padding: 7px 11px; border-radius: var(--qh-radius-pill); color: var(--qh-muted); background: var(--qh-oat); font-size: 13px; }
 .energy-summary { overflow: hidden; }
 .summary-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--qh-oat); }
 .summary-metric { min-width: 0; padding: 18px; }
@@ -188,11 +187,11 @@ onBeforeUnmount(() => { requestVersion += 1 })
 .summary-metric p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin: 14px 0 7px; }
 .summary-metric p strong { font-family: var(--qh-numeral); font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.04em; overflow-wrap: anywhere; }
 .summary-metric p small { font-size: 11px; }
-.metric-note { display: block; color: var(--qh-muted); font-size: 12px; line-height: 1.6; }
-.summary-note { margin: 0; padding: 12px 18px; border-top: 1px solid var(--qh-border); color: var(--qh-muted); font-size: 12px; line-height: 1.7; }
+.metric-note { display: block; color: var(--qh-muted); font-size: 13px; line-height: 1.6; }
+.summary-note { margin: 0; padding: 12px 18px; border-top: 1px solid var(--qh-border); color: var(--qh-muted); font-size: 13px; line-height: 1.7; }
 .detail-panel > header, .weight-history > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--qh-border); border-radius: 21px 21px 0 0; background: var(--qh-oat); }
 .panel h3 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 19px; }
-.detail-panel > header > span { flex-shrink: 0; color: var(--qh-muted); font-size: 12px; }
+.detail-panel > header > span { flex-shrink: 0; color: var(--qh-muted); font-size: 13px; }
 .record-cards { display: grid; gap: 12px; padding: 16px; }
 .empty-copy { margin: 0; padding: 26px 20px; color: var(--qh-muted); font-size: 13px; }
 .two-panels { display: grid; grid-template-columns: minmax(0, 1fr) 230px; align-items: start; gap: 18px; }
@@ -201,7 +200,7 @@ onBeforeUnmount(() => { requestVersion += 1 })
 .weight-value { display: flex; align-items: baseline; gap: 7px; padding: 20px 20px 0; font-family: var(--qh-numeral); }
 .weight-value strong { font-size: 32px; }
 .weight-value span { font-size: 13px; }
-.weight-history > p { margin: 8px 20px 20px; color: var(--qh-muted); font-size: 12px; }
+.weight-history > p { margin: 8px 20px 20px; color: var(--qh-muted); font-size: 13px; }
 .no-selection { display: grid; min-height: 350px; padding: 28px; place-items: center; align-content: center; text-align: center; }
 .empty-icon { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 50%; background: var(--qh-oat); }
 .empty-icon .ui-icon { width: 25px; height: 25px; }
@@ -234,7 +233,7 @@ onBeforeUnmount(() => { requestVersion += 1 })
   .balance-metric { grid-column: 1 / -1; }
   .summary-metric.balance-metric { border-left: 0; border-top: 1px solid var(--qh-border); }
   .summary-metric p strong { font-size: 25px; }
-  .metric-label { gap: 6px; font-size: 12px; }
+  .metric-label { gap: 6px; font-size: 13px; }
   .metric-icon { width: 26px; height: 26px; }
   .record-cards { padding: 12px; }
   .detail-panel > header, .weight-history > header { padding: 14px; }
