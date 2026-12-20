@@ -14,6 +14,19 @@
 /output/
 /tmp/
 
+# Legacy UI comparison artifacts at the project root
+/crops/
+/details/
+/details2/
+/diffs/
+/diffs2/
+/edges/
+/pairs/
+/pairs2/
+
+# Independent repository for the code walkthrough
+/sites/qingheng-code-atlas/
+
 # Local project documentation
 /docs/
 
